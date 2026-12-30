@@ -1,5 +1,5 @@
 C := gcc
-CFLAGS := -O3 -Wall -Wextra -Wpedantic
+CFLAGS := -O3 -Wall -Wextra -Wpedantic -lespeak-ng
 TARGET := binary/app
 SRC := src/main.c
 
