@@ -64,7 +64,7 @@ int main(void){
 			printf("a c developer made me\n");
 		}
 		else if (contains_all(input_Buff, ask_who)){
-					printf("i'm BASIC-BOT bro\n");
+			printf("i'm BASIC-BOT bro\n");
 		}
 		else if (contains_all(input_Buff, ask_if_real) || contains_all(input_Buff, ask_if_human)){
 			printf("no, i'm a program\n");
