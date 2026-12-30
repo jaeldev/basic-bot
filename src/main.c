@@ -13,6 +13,26 @@ void normalize(char *buff){
 	buff[strcspn(buff, "\n")] = '\0';
 }
 
+int contains_all(char *text, const char *words[]){
+	for (int i = 0; words[i] != NULL; i++){
+		if (strstr(text, words[i]) == NULL){
+			return 0;
+		}
+	}
+	return 1;
+}
+
+// List of questions the user may ask
+const char *ask_name[] = { "what", "your", "name", NULL };
+const char *ask_time[] = { "what", "time", NULL };
+const char *ask_who[] = { "who", "you", NULL };
+const char *ask_can[] = { "can", "you", "do", NULL };
+const char *ask_who_made[] = { "who", "made", "you", NULL };
+const char *ask_who_create[] = {"who", "create", "you", NULL };
+const char *ask_if_real[] = { "you", "real", NULL };
+const char *ask_if_human[] = { "you", "human", NULL };
+const char *ask_where[] = { "where", "you", NULL };
+
 int main(void){
 	char input_Buff[1024];
 
@@ -20,7 +40,11 @@ int main(void){
 	for (;;){
 		printf("<< ");
 
-		fgets(input_Buff, sizeof input_Buff, stdin);
+		// Experienced it first hand when I accidentally pressed CTRL-D instead of CTRL-C
+		if (fgets(input_Buff, sizeof input_Buff, stdin) == NULL){
+			break;
+		}
+		
 		normalize(input_Buff);
 
 		// The scariest sight of my life
@@ -30,37 +54,28 @@ int main(void){
 		else if (strcmp(input_Buff, "hello") == 0){
 			printf("hello, i'm BASIC-BOT\n");
 		}
-		else if (strstr(input_Buff, "who are you")){
-			printf("i'm BASIC-BOT bro\n");
-		}
-		else if (strstr(input_Buff, "your name")){
+		else if (contains_all(input_Buff, ask_name)){
 			printf("BASIC-BOT\n");
 		}
-		else if (strstr(input_Buff, "can you do")){
+		else if (contains_all(input_Buff, ask_can)){
 			printf("i can't do anything\n");
 		}
-		else if (strstr(input_Buff, "who made you")){
+		else if (contains_all(input_Buff, ask_who_made) || contains_all(input_Buff, ask_who_create)){
 			printf("a c developer made me\n");
 		}
-		else if (strstr(input_Buff, "who created you")){
-			printf("a c developer made me\n");
+		else if (contains_all(input_Buff, ask_who)){
+					printf("i'm BASIC-BOT bro\n");
 		}
-		else if (strstr(input_Buff, "are you human")){
+		else if (contains_all(input_Buff, ask_if_real) || contains_all(input_Buff, ask_if_human)){
 			printf("no, i'm a program\n");
 		}
-		else if (strstr(input_Buff, "are you a human")){
-			printf("no, i'm a program\n");
-		}
-		else if (strstr(input_Buff, "are you real")){
-			printf("no, i'm a program\n");
-		}
-		else if (strstr(input_Buff, "where are you")){
+		else if (contains_all(input_Buff, ask_where)){
 			printf("on your device\n");
 		}
 		else if (strstr(input_Buff, "help")){
 			printf("i can't, i'm a bot. ask chatgpt, or a real person\n");
 		}
-		else if (strstr(input_Buff, "what time")){
+		else if (contains_all(input_Buff, ask_time)){
 			time_t now = time(NULL);
 			struct tm *local = localtime(&now);
 			char timeText[96];
