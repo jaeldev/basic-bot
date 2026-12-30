@@ -38,6 +38,8 @@ const char *ask_who_create[] = {"who", "create", "you", NULL };
 const char *ask_if_real[] = { "you", "real", NULL };
 const char *ask_if_human[] = { "you", "human", NULL };
 const char *ask_where[] = { "where", "you", NULL };
+const char *ask_how_are[] = { "how", "are", "you", NULL };
+const char *ask_how_old[] = { "how", "old", "you", NULL };
 
 int main(void){
 	char input_Buff[1024];
@@ -86,6 +88,14 @@ int main(void){
 			printf("i'm BASIC-BOT bro\n");
 			speak_text("i'm BASIC-BOT bro");
 		}
+		else if (contains_all(input_Buff, ask_how_old)){
+			printf("i don't have age bro\n");
+			speak_text("i don't have age bro");
+		}
+		else if (contains_all(input_Buff, ask_how_are)){
+			printf("i'm fine bruh, plus i don't have feelings\n");
+			speak_text("i'm fine bruh, plus i don't have feelings\n");
+		}
 		else if (contains_all(input_Buff, ask_if_real) || contains_all(input_Buff, ask_if_human)){
 			printf("no, i'm a program\n");
 			speak_text("no, i'm a program");
@@ -98,6 +108,18 @@ int main(void){
 			printf("i can't, i'm a bot. ask chatgpt, or a real person\n");
 			speak_text("i can't, i'm a bot. ask chatgpt, or a real person");
 		}
+		else if (strstr(input_Buff, "joke")){
+			printf("why did the chicken cross the road? to get to the other side\n");
+			speak_text("why did the chicken cross the road? to get to the other side");
+		}
+		else if (strstr(input_Buff, "thank")){
+			printf("yw, bro\n");
+			speak_text("you're welcome, bro");
+		}
+		else if (strstr(input_Buff, "dumb") || strstr(input_Buff, "idiot") || strstr(input_Buff, "stupid")){
+			printf("i'm just if statements bro, of course i am\n");
+			speak_text("i'm just if statements bro, of course i am");
+		}
 		else if (contains_all(input_Buff, ask_time)){
 			time_t now = time(NULL);
 			struct tm *local = localtime(&now);
@@ -107,7 +129,7 @@ int main(void){
 			    speak_text(timeText);
 			}
 		}
-		else if (strcmp(input_Buff, "exit") == 0){
+		else if (strcmp(input_Buff, "exit") || strcmp(input_Buff, "quit") || strcmp(input_Buff, "q") == 0){
 			printf("ok\n");
 			speak_text("okay");
 			break;
