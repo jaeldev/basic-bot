@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <string.h>
 #include <time.h>
+#include <espeak-ng/speak_lib.h>
 
 void normalize(char *buff){
 	for (size_t i = 0; buff[i] != '\0'; i++){
@@ -22,6 +23,11 @@ int contains_all(char *text, const char *words[]){
 	return 1;
 }
 
+void speak_text(char *text){
+	espeak_Synth(text, strlen(text) + 1, 0, POS_CHARACTER, 0, espeakCHARS_AUTO, NULL, NULL);
+	espeak_Synchronize();
+}
+
 // List of questions the user may ask
 const char *ask_name[] = { "what", "your", "name", NULL };
 const char *ask_time[] = { "what", "time", NULL };
@@ -37,6 +43,14 @@ int main(void){
 	char input_Buff[1024];
 
 	printf("Initializing BASIC-BOT\n");
+	int sample_rate = espeak_Initialize(AUDIO_OUTPUT_PLAYBACK, 0, NULL, 0);
+    if (sample_rate == -1) {
+        fprintf(stderr, "Failed to initialize eSpeak NG\n");
+        return 1;
+    }
+
+    espeak_SetVoiceByName("en");
+    
 	for (;;){
 		printf("<< ");
 
@@ -50,46 +64,59 @@ int main(void){
 		// The scariest sight of my life
 		if (strcmp(input_Buff, "hi") == 0){
 			printf("hi, i'm BASIC-BOT\n");
+			speak_text("hi, i'm BASIC-BOT");
 		}
 		else if (strcmp(input_Buff, "hello") == 0){
-			printf("hello, i'm BASIC-BOT\n");
+			printf("hello, i'm BASIC-BOT");
+			speak_text("hello, i'm BASIC-BOT\n");
 		}
 		else if (contains_all(input_Buff, ask_name)){
 			printf("BASIC-BOT\n");
+			speak_text("BASIC-BOT");
 		}
 		else if (contains_all(input_Buff, ask_can)){
 			printf("i can't do anything\n");
+			speak_text("i can't do anything");
 		}
 		else if (contains_all(input_Buff, ask_who_made) || contains_all(input_Buff, ask_who_create)){
 			printf("a c developer made me\n");
+			speak_text("a c developer made me");
 		}
 		else if (contains_all(input_Buff, ask_who)){
 			printf("i'm BASIC-BOT bro\n");
+			speak_text("i'm BASIC-BOT bro");
 		}
 		else if (contains_all(input_Buff, ask_if_real) || contains_all(input_Buff, ask_if_human)){
 			printf("no, i'm a program\n");
+			speak_text("no, i'm a program");
 		}
 		else if (contains_all(input_Buff, ask_where)){
 			printf("on your device\n");
+			speak_text("on your device");
 		}
 		else if (strstr(input_Buff, "help")){
 			printf("i can't, i'm a bot. ask chatgpt, or a real person\n");
+			speak_text("i can't, i'm a bot. ask chatgpt, or a real person");
 		}
 		else if (contains_all(input_Buff, ask_time)){
 			time_t now = time(NULL);
 			struct tm *local = localtime(&now);
 			char timeText[96];
-			if (local != NULL && strftime(timeText, sizeof timeText, "%Y-%m-%d %H:%M:%S", local) > 0){
-				printf("it's %s\n", timeText);
+			if (local != NULL && strftime(timeText, sizeof timeText, "It is %A, %B %d, %Y at %I:%M %p", local) > 0) {
+			    printf("%s\n", timeText);
+			    speak_text(timeText);
 			}
 		}
 		else if (strcmp(input_Buff, "exit") == 0){
 			printf("ok\n");
+			speak_text("okay");
 			break;
 		}
 		else {
 			printf("i don't understand that yet\n");
+			speak_text("i don't understand that yet");
 		}
 	}
+	espeak_Terminate();
 	return 0;
 }
