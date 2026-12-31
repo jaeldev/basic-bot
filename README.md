@@ -7,6 +7,7 @@ Requires eSpeak-NG for the speech synthesis.
 ### Linux
 
 Debian/Ubuntu:
+
 `sudo apt install libespeak-ng-dev`
 
 `make`
