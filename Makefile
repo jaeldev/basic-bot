@@ -6,6 +6,7 @@ SRC := src/main.c
 all: $(TARGET)
 
 $(TARGET): $(SRC)
+	mkdir -p binary
 	$(C) $(SRC) -o $(TARGET) $(CFLAGS)
 
 strip: $(TARGET)
