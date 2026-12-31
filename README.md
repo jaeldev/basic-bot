@@ -1,7 +1,4 @@
-# Project Name
-BASIC-BOT
-
-## Description
+# BASIC-BOT
 BASIC-BOT is a software application that communicates with the user through text and voice.
 
 ## Build
@@ -11,6 +8,7 @@ Requires eSpeak-NG for the speech synthesis.
 
 Debian/Ubuntu:
 `sudo apt install libespeak-ng-dev`
+
 `make`
 
 ## License
