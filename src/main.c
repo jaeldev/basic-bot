@@ -1,4 +1,4 @@
-// Copyright (C) 2026 jaeldev
+// Copyright (C) 2027 jaeldev
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <stdio.h>
@@ -69,8 +69,8 @@ int main(void){
 			speak_text("hi, i'm BASIC-BOT");
 		}
 		else if (strcmp(input_Buff, "hello") == 0){
-			printf("hello, i'm BASIC-BOT");
-			speak_text("hello, i'm BASIC-BOT\n");
+			printf("hello, i'm BASIC-BOT\n");
+			speak_text("hello, i'm BASIC-BOT");
 		}
 		else if (contains_all(input_Buff, ask_name)){
 			printf("BASIC-BOT\n");
